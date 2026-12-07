@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#f8fafc">
+    <meta name="description" content="Hadil Zaimi - Introducing herself in English">
+
+    <title>Introducing Hadil Zaimi | Boston English Center</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'ui-sans-serif', 'system-ui']
+                    }
+                }
+            }
+        };
+
+        // Theme initialization
+        (function applyInitialTheme() {
+            let useDark = false;
+
+            try {
+                if (window.parent && window.parent !== window) {
+                    useDark = window.parent.document.documentElement.classList.contains('dark');
+                }
+            } catch (error) {
+                // Cross-origin parent access is not available.
+            }
+
+            if (!useDark) {
+                try {
+                    const saved = localStorage.getItem('theme-preference');
+                    const prefersDark = window.matchMedia &&
+                        window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+                    useDark = saved
+                        ? saved === 'dark'
+                        : prefersDark;
+                } catch (error) {
+                    useDark = false;
+                }
+            }
+
+            document.documentElement.classList.toggle('dark', useDark);
+        })();
+
+        window.setTheme = function(theme) {
+            const useDark = theme === 'dark';
+
+            document.documentElement.classList.toggle('dark', useDark);
+
+            try {
+                localStorage.setItem(
+                    'theme-preference',
+                    useDark ? 'dark' : 'light'
+                );
+            } catch (error) {
+                console.warn('Unable to save theme preference.');
+            }
+        };
+    </script>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+        }
+
+        /* Background decoration */
+        .background-glow {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+        }
+
+        .glow-one {
+            width: 320px;
+            height: 320px;
+            top: -110px;
+            left: -110px;
+            background: rgba(99, 102, 241, 0.15);
+        }
+
+        .glow-two {
+            width: 380px;
+            height: 380px;
+            bottom: -140px;
+            right: -100px;
+            background: rgba(59, 130, 246, 0.12);
+        }
+
+        .glow-three {
+            width: 350px;
+            height: 350px;
+            top: 65%;
+            left: 40%;
+            background: rgba(16, 185, 129, 0.09);
+        }
+
+        /* Video cards */
+        .video-card {
+            position: relative;
+            isolation: isolate;
+            transform: scale(0.9);
+            opacity: 0;
+            transition:
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+        }
+
+        .video-card:hover {
+            box-shadow: 0 35px 70px -25px rgba(79, 70, 229, 0.25);
+        }
+
+        .video-card img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Speaking animation */
+        .wave-bar {
+            height: 4px;
+            animation: wave 1s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                height: 4px;
+            }
+
+            50% {
+                height: 14px;
+            }
+        }
+
+        /* Participant label */
+        .participant-name {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Responsive design */
+        @media (max-width: 767px) {
+            .video-grid {
+                max-width: 520px;
+                margin: 0 auto;
+            }
+
+            .video-card {
+                aspect-ratio: 4 / 3;
+                border-radius: 1.75rem;
+            }
+
+            .participant-name {
+                bottom: 1rem;
+                left: 1rem;
+                padding: 0.65rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .slide-label {
+                font-size: 9px;
+                letter-spacing: 0.12em;
+                padding: 7px 10px;
+            }
+
+            .slide-title {
+                font-size: 1.8rem;
+            }
+
+            .video-card {
+                border-radius: 1.25rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen overflow-x-hidden bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-900 dark:text-slate-50">
+
+    <!-- Background -->
+    <div class="background-glow" aria-hidden="true">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+    </div>
+
+    <!-- Main Slide -->
+    <main class="relative z-10 flex min-h-screen w-full items-center justify-center px-5 py-12 sm:px-8 lg:px-12">
+
+        <section class="mx-auto flex w-full max-w-[1100px] flex-col items-center justify-center gap-10 sm:gap-12">
+
+            <!-- Header -->
+            <header class="header-section w-full text-center opacity-0">
+
+                <!-- Slide Badge -->
+                <span class="slide-label inline-flex items-center gap-2 rounded-full border border-indigo-100 bg-indigo-50 px-4 py-2 text-[11px] font-black uppercase tracking-[0.22em] text-indigo-600 dark:border-indigo-800/50 dark:bg-indigo-900/30 dark:text-indigo-400">
+
+                    <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+
+                    SLIDE 02 — HELLO! LET’S INTRODUCE HADIL ZAIMI
+
+                </span>
+
+                <!-- Title -->
+                <h1 class="slide-title mt-6 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl md:text-5xl dark:text-slate-100">
+                    Introducing myself
+                </h1>
+
+                <p class="mx-auto mt-4 max-w-2xl text-sm font-medium leading-relaxed text-slate-500 sm:text-base dark:text-slate-300">
+                    Hello, my name is Hadil Zaimi. I am a 24-year-old Moroccan PhD student interested in Artificial Intelligence and education.
+                </p>
+
+                <!-- Subtitle decoration -->
+                <div class="mx-auto mt-5 h-1 w-16 rounded-full bg-indigo-500"></div>
+
+            </header>
+
+            <!-- Video Cards -->
+            <div class="video-grid grid w-full grid-cols-1 gap-7 md:grid-cols-2 md:gap-8">
+
+                <!-- Tutor Card -->
+                <article
+                    class="video-card group relative aspect-square overflow-hidden rounded-[2.5rem] border-4 border-white bg-slate-200 shadow-[0_35px_75px_-30px_rgba(0,0,0,0.15)] dark:border-slate-700 dark:bg-slate-800 max-md:aspect-[4/3]"
+                    id="card-1"
+                    aria-label="English tutor video preview">
+
+                    <!-- Tutor Image -->
+                    <img
+                        src="https://remtoo.net/slider/A1/Beginner/chapter-1/img/female.webp"
+                        alt="English tutor"
+                        loading="eager"
+                        decoding="async"
+                    >
+
+                    <!-- Image Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-70"></div>
+
+                    <!-- Participant Name -->
+                    <div class="participant-name absolute bottom-5 left-5 right-5 rounded-2xl border border-white/80 bg-white/90 px-5 py-4 text-slate-800 shadow-lg dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100">
+                        <span class="mb-2 flex items-center gap-2 text-sm font-black">
+                            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                            Tutor · Hadil Zaimi
+                        </span>
+                        <p class="text-[11px] leading-relaxed text-slate-600 dark:text-slate-300">
+                            24 years old · Moroccan · Marrakech, Morocco<br>
+                            Master in Didactics of Sciences and Educational Engineering<br>
+                            Bachelor in Education · Computer Science<br>
+                            PhD student at Cadi Ayyad University, Marrakech<br>
+                            Research: Generative AI for Personalized Adaptive Learning
+                        </p>
+                    </div>
+
+                    <!-- Audio Wave Indicator -->
+                    <div
+                        class="absolute right-6 top-6 flex h-9 items-center gap-[4px] rounded-xl bg-white/90 px-3 backdrop-blur-md dark:bg-slate-900/90"
+                        aria-label="Speaking indicator">
+                        <span class="wave-bar w-[3px] rounded-full bg-indigo-500" style="animation-delay:0.1s"></span>
+                        <span class="wave-bar w-[3px] rounded-full bg-indigo-500" style="animation-delay:0.3s"></span>
+                        <span class="wave-bar w-[3px] rounded-full bg-indigo-500" style="animation-delay:0.2s"></span>
+                        <span class="wave-bar w-[3px] rounded-full bg-indigo-500" style="animation-delay:0.4s"></span>
+                    </div>
+                </article>
+
+                <!-- Student Card -->
+                <article
+                    class="video-card group relative aspect-square overflow-hidden rounded-[2.5rem] border-4 border-white bg-slate-200 shadow-[0_35px_75px_-30px_rgba(0,0,0,0.15)] dark:border-slate-700 dark:bg-slate-800 max-md:aspect-[4/3]"
+                    id="card-2"
+                    aria-label="Hadil Zaimi video preview">
+
+                    <!-- Student Image -->
+                    <img
+                        src="https://remtoo.net/slider/A1/Beginner/chapter-1/img/male.webp"
+                        alt="Hadil Zaimi"
+                        loading="eager"
+                        decoding="async"
+                    >
+
+                    <!-- Image Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950/30 via-transparent to-transparent opacity-70"></div>
+
+                    <!-- Participant Name -->
+                    <div class="participant-name absolute bottom-6 left-6 rounded-2xl border border-white/80 bg-white/90 px-5 py-3 text-sm font-bold text-slate-800 shadow-lg dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100">
+
+                        <span class="flex items-center gap-2">
+                            <span class="h-2 w-2 rounded-full bg-indigo-500"></span>
+                            You — Hadil Zaimi
+                        </span>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Slide Animation Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            const header = document.querySelector('.header-section');
+            const cards = document.querySelectorAll('.video-card');
+
+            /**
+             * Reset slide before replaying animations.
+             */
+            function resetSlide() {
+
+                if (window.gsap) {
+                    gsap.set(
+                        [header, ...cards],
+                        {
+                            clearProps: 'all'
+                        }
+                    );
+                } else {
+                    header.style.opacity = '0';
+
+                    cards.forEach(card => {
+                        card.style.opacity = '0';
+                        card.style.transform = 'scale(0.9)';
+                    });
+                }
+
+                playIn();
+            }
+
+            /**
+             * Entrance animations.
+             */
+            function playIn() {
+
+                if (!window.gsap) {
+
+                    header.style.opacity = '1';
+                    header.style.transform = 'none';
+
+                    cards.forEach(card => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'none';
+                    });
+
+                    return;
+                }
+
+                const timeline = gsap.timeline({
+                    defaults: {
+                        ease: 'power4.out'
+                    }
+                });
+
+                timeline
+                    .to(header, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8
+                    })
+                    .to(cards, {
+                        opacity: 1,
+                        scale: 1,
+                        duration: 0.9,
+                        stagger: 0.2,
+                        clearProps: 'transform'
+                    }, '-=0.35');
+
+                window.resetSlide = resetSlide;
+            }
+
+            playIn();
+
+        });
+    </script>
+
+</body>
+</html>

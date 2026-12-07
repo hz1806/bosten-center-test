@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wrong order role-play</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/lesson.css">
+    <script src="../assets/js/common.js"></script>
+</head>
+<body>
+<div class="slide-shell theme-khaki">
+    <div class="wrap">
+        <p class="kicker" style="color:#111">Restaurant Problems:</p>
+        <h1 style="margin:0 0 .4rem">2-Handling Complaints About Food Orders</h1>
+        <p style="font-weight:800">Let’s watch this video: After watching, practise reading it and role-play it.</p>
+        <div class="actions">
+            <button class="btn btn-primary" data-role="all">Play all</button>
+            <button class="btn btn-ghost" data-role="A">Practise A — Customer</button>
+            <button class="btn btn-ghost" data-role="B">Practise B — Waiter</button>
+        </div>
+        <div class="dialogue" id="dialogue" style="margin-top:1rem"></div>
+    </div>
+</div>
+<script>
+    const lines = [
+        ["A", "Excuse me. I think there's a mistake with my order."],
+        ["B", "I'm sorry about that. What seems to be the problem?"],
+        ["A", "I ordered the chicken sandwich, but this looks like beef."],
+        ["B", "Let me check your order. You're right. That is beef. I apologize."],
+        ["A", "It's okay. Can I please get the chicken sandwich instead?"],
+        ["B", "Of course. I'll take this back and bring the correct one right away."],
+        ["A", "Also, could I get some extra napkins, please?"],
+        ["B", "Sure. I'll bring napkins with your sandwich."],
+        ["A", "Is the chicken sandwich spicy?"],
+        ["B", "No, it's not spicy. It's made with a mild sauce."],
+        ["A", "That sounds good. I'm looking forward to it."]
+    ];
+    const root = document.getElementById("dialogue");
+    function render(filter) {
+        root.innerHTML = lines.map(([role, text]) => {
+            const hide = filter && filter !== "all" && role !== filter;
+            return `<div class="bubble ${role === "A" ? "customer" : "waiter"}">
+                <strong>${role === "A" ? "A — Customer" : "B — Waiter"}</strong>
+                ${hide ? "<em>Listen and wait for your turn…</em>" : text}
+            </div>`;
+        }).join("");
+    }
+    render("all");
+    document.querySelectorAll("[data-role]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const role = btn.dataset.role;
+            render(role);
+            const text = role === "all"
+                ? lines.map(([, t]) => t).join(" ")
+                : lines.filter(([r]) => r === role).map(([, t]) => t).join(" ");
+            speakText(text);
+        });
+    });
+</script>
+</body>
+</html>

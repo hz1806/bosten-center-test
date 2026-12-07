@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice 2 — Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/lesson.css">
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/activities.js"></script>
+</head>
+<body>
+<div class="slide-shell theme-khaki">
+    <div class="wrap">
+        <p class="kicker" style="color:#111">practice.2</p>
+        <h1 style="margin:0 0 1rem">Watch again & do the quiz:</h1>
+        <div id="quiz" class="dialogue"></div>
+        <h2 style="margin:1.4rem 0 .6rem">Complete the Sentences</h2>
+        <div id="blanks" class="dialogue"></div>
+        <div class="actions"><button class="btn btn-primary" id="check-blanks">Check sentences</button></div>
+        <h2 style="margin:1.4rem 0 .6rem">True or False</h2>
+        <div id="tf" class="dialogue"></div>
+    </div>
+</div>
+<script>
+    initQuiz([
+        { prompt: "What was wrong with the pasta?", options: ["It was too spicy", "It was cold", "It was expensive"], answer: 1 },
+        { prompt: "What did the waiter offer the customer?", options: ["A dessert", "A free drink", "Another table"], answer: 1 },
+        { prompt: "What happened at the end?", options: ["The customer left angry", "The food stayed cold", "The restaurant removed the dish from the bill"], answer: 2 }
+    ], "#quiz");
+    initFillBlanks([
+        { prompt: "The chicken pasta was __________.", answer: "cold" },
+        { prompt: "The waiter offered a free __________.", answer: "drink" }
+    ], "#blanks");
+    initTrueFalse([
+        { prompt: "The customer asked for a different dish.", answer: false },
+        { prompt: "The waiter listened politely and solved the problem.", answer: true }
+    ], "#tf");
+</script>
+</body>
+</html>

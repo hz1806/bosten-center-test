@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undercooked Steak</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/lesson.css">
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/activities.js"></script>
+</head>
+<body>
+<div class="slide-shell theme-khaki">
+    <div class="wrap">
+        <h1 style="margin:0 0 .6rem">Undercooked Steak Surprise</h1>
+        <div class="grid-2">
+            <div>
+                <div class="dialogue" id="dialogue"></div>
+                <div class="actions">
+                    <button class="btn btn-primary" id="listen">Listening: play audio</button>
+                    <button class="btn btn-ghost" id="stop">Stop</button>
+                </div>
+            </div>
+            <div>
+                <h2 style="margin:0 0 .7rem">Listen and Choose the Correct Answer.</h2>
+                <div id="quiz" class="dialogue"></div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    const lines = [
+        ["Customer", "Excuse me, I ordered my steak medium, but it’s almost rare."],
+        ["Waiter", "I apologize for that. Would you like me to have it cooked a bit more?"],
+        ["Customer", "Yes, I would appreciate that. Thank you."],
+        ["Waiter", "No problem. I’ll take it back to the kitchen right away."],
+        ["Customer", "Thanks. While you're at it, could you also bring me some fresh fries?"],
+        ["Waiter", "Certainly, I’ll have everything sorted for you as quickly as possible."]
+    ];
+    document.getElementById("dialogue").innerHTML = lines.map(([role, text]) =>
+        `<div class="bubble ${role === "Customer" ? "customer" : "waiter"}"><strong>${role}</strong>${text}</div>`
+    ).join("");
+    document.getElementById("listen").addEventListener("click", () => speakText(lines.map(([, t]) => t).join(" ")));
+    document.getElementById("stop").addEventListener("click", stopSlideAudio);
+    initQuiz([
+        { prompt: "How did the customer want the steak cooked?", options: ["Rare", "Medium", "Well done"], answer: 1 },
+        { prompt: "What was wrong with the steak?", options: ["It was cold", "It was burned", "It was almost rare"], answer: 2 },
+        { prompt: "What did the waiter do?", options: ["Ignored the customer", "Apologized and offered help", "Changed the table"], answer: 1 },
+        { prompt: "What else did the customer ask for?", options: ["Salad", "Soup", "Fresh fries"], answer: 2 },
+        { prompt: "Where would the waiter take the steak?", options: ["To the manager", "To the kitchen", "To another customer"], answer: 1 }
+    ], "#quiz");
+</script>
+</body>
+</html>

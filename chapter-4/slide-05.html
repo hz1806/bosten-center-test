@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurant Dialogue</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/lesson.css">
+    <script src="../assets/js/common.js"></script>
+</head>
+<body>
+<div class="slide-shell theme-khaki">
+    <div class="wrap">
+        <p class="kicker" style="color:#111">Let’s watch this video:</p>
+        <h1 style="margin:0 0 1rem">Restaurant Complaints</h1>
+        <div class="grid-2">
+            <div class="dialogue" id="dialogue"></div>
+            <aside class="card">
+                <p style="font-weight:800;margin:0 0 .5rem">Listen / follow</p>
+                <p>Cold chicken pasta · undercooked · free drink · removed from the bill</p>
+                <div class="actions">
+                    <button class="btn btn-primary" id="play-btn">Play dialogue</button>
+                    <button class="btn btn-ghost" id="stop-btn">Stop</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+</div>
+<script>
+    const lines = [
+        ["customer", "Excuse me. Could I tell you something about my food?"],
+        ["waiter", "Of course. What’s the problem?"],
+        ["customer", "My chicken pasta is cold and the chicken looks a little undercooked."],
+        ["waiter", "I’m very sorry about that. That shouldn’t happen. Let me take it back to the kitchen."],
+        ["customer", "Thank you."],
+        ["waiter", "Would you like the same dish again or something different?"],
+        ["customer", "The same dish is fine, but please make sure it’s cooked well."],
+        ["waiter", "No problem. I’ll tell the chef. Thank you for your patience."],
+        ["customer", "Thanks for helping."],
+        ["waiter", "While you wait, can I offer you a free drink? Maybe a soft drink or some water?"],
+        ["customer", "A glass of water would be great. Thank you."],
+        ["waiter", "Of course. I’ll bring that right away."],
+        ["waiter", "Here is your new chicken pasta. Could you check if it’s okay now?"],
+        ["customer", "Yes, it’s hot and tastes good now."],
+        ["waiter", "Wonderful. We also removed it from your bill."],
+        ["customer", "Oh, thank you very much."],
+        ["waiter", "You’re welcome. Enjoy the rest of your meal."]
+    ];
+    document.getElementById("dialogue").innerHTML = lines.map(([role, text]) => `
+        <div class="bubble ${role}"><strong>${role}</strong>${text}</div>
+    `).join("");
+    document.getElementById("play-btn").addEventListener("click", () => {
+        speakText(lines.map(([, text]) => text).join(" "));
+    });
+    document.getElementById("stop-btn").addEventListener("click", stopSlideAudio);
+</script>
+</body>
+</html>

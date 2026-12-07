@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice 1 — Neighbour Complaints</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/lesson.css">
+    <script src="../assets/js/common.js"></script>
+    <script src="../assets/js/activities.js"></script>
+</head>
+<body>
+<div class="slide-shell theme-khaki">
+    <div class="wrap">
+        <p class="kicker" style="color:#111">practice.1</p>
+        <h1 style="margin:0 0 .35rem;font-size:clamp(1.4rem,3vw,2rem)">Warm-Up Revision Activity</h1>
+        <h2 style="margin:0 0 1rem;font-size:1.15rem">Neighbour Complaints:</h2>
+        <p style="font-weight:800;margin:0 0 1rem">Match the Complaints with the Responses:</p>
+        <div class="grid-2">
+            <section>
+                <h3 style="margin:0 0 .6rem">Tenant</h3>
+                <div id="left-col" class="dialogue"></div>
+            </section>
+            <section>
+                <h3 style="margin:0 0 .6rem">Neighbour</h3>
+                <div id="right-col" class="dialogue"></div>
+            </section>
+        </div>
+        <p id="match-status" class="feedback">Click a complaint, then click the matching response.</p>
+        <div class="actions">
+            <button class="btn btn-primary" id="check-match">Check answers</button>
+            <button class="btn btn-ghost" id="reset-match">Reset</button>
+        </div>
+    </div>
+</div>
+<script>
+    initClickMatch({
+        leftSelector: "#left-col",
+        rightSelector: "#right-col",
+        statusSelector: "#match-status",
+        checkSelector: "#check-match",
+        resetSelector: "#reset-match",
+        pairs: [
+            { id: 1, left: "Hi, someone keeps parking in my reserved parking space.", right: "Sorry! I’ll keep an eye out and remind them not to use the space." },
+            { id: 2, left: "Your dog is always barking and waking me up at night.", right: "I’m sorry about that. I’ll try to keep the dog inside at night." },
+            { id: 3, left: "There’s a leak coming from your apartment.", right: "Oh, I didn’t realise that. I’ll check the problem." },
+            { id: 4, left: "Could you please stop smoking on the balcony?", right: "Of course. I’ll smoke outside the building from now on." },
+            { id: 5, left: "Your music is too loud after 10 p.m.", right: "That’s a good idea. I’ll play it before 9 p.m." }
+        ]
+    });
+</script>
+</body>
+</html>

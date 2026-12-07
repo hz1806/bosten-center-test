@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discussion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/lesson.css">
+    <script src="../assets/js/common.js"></script>
+</head>
+<body>
+<div class="slide-shell theme-khaki">
+    <div class="wrap">
+        <p class="kicker" style="color:#111">Discussion</p>
+        <h1 class="h2" style="color:#111">Restaurant Complaints</h1>
+        <div class="grid-auto" id="questions"></div>
+        <article class="card" style="margin-top:1rem">
+            <p style="margin:0;font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase">Example from Hadil</p>
+            <p style="margin:.5rem 0 0;line-height:1.5">“I’m 24 and I study software development. Last month my pasta was cold. I said: ‘Excuse me, could I tell you something about my food?’ The waiter apologised and brought a new dish.”</p>
+        </article>
+    </div>
+</div>
+<script>
+    const questions = [
+        "What problems can people have in restaurants?",
+        "Have you ever received cold or bad food in a restaurant?",
+        "What do you usually do when there is a problem with your order?",
+        "Is it important for waiters to be polite? Why?",
+        "How should restaurants respond to customer complaints?"
+    ];
+    const root = document.getElementById("questions");
+    root.innerHTML = questions.map((q, i) => `
+        <article class="card">
+            <p style="font-weight:800;margin:0 0 .6rem">${i + 1}. ${q}</p>
+            <textarea data-q="${i}" placeholder="Write a short answer..."></textarea>
+        </article>
+    `).join("");
+    root.querySelectorAll("textarea").forEach((el) => {
+        const key = "hadil-discussion-" + el.dataset.q;
+        el.value = localStorage.getItem(key) || "";
+        el.addEventListener("input", () => localStorage.setItem(key, el.value));
+    });
+</script>
+</body>
+</html>

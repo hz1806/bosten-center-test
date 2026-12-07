@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Vocabulary 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/lesson.css">
+    <script src="../assets/js/common.js"></script>
+</head>
+<body>
+<div class="slide-shell theme-khaki">
+    <div class="wrap">
+        <h1 style="margin:0 0 1rem">New Vocabulary 2:</h1>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Word / Phrase</th><th>Meaning</th></tr></thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<script>
+    const rows = [
+        ["medium", "steak cooked in the middle level (not rare, not well done)"],
+        ["rare", "meat that is cooked very lightly"],
+        ["apologize", "to say sorry"],
+        ["appreciate", "to be thankful for something"],
+        ["kitchen", "the place where food is prepared"],
+        ["fresh fries", "newly cooked potato fries"],
+        ["certainly", "of course / definitely"],
+        ["sorted", "fixed or arranged correctly"],
+        ["right away", "immediately"],
+        ["as quickly as possible", "very fast"]
+    ];
+    document.getElementById("rows").innerHTML = rows.map(([w, m]) =>
+        `<tr><td><button class="chip" type="button">${w}</button></td><td>${m}</td></tr>`
+    ).join("");
+    document.getElementById("rows").addEventListener("click", (e) => {
+        const btn = e.target.closest(".chip");
+        if (btn) speakText(btn.textContent + ". " + btn.closest("tr").children[1].textContent);
+    });
+</script>
+</body>
+</html>
